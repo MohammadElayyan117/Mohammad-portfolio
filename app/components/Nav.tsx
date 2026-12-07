@@ -6,6 +6,7 @@ import { NAV, RESUME, WA } from "../data";
 export default function Nav() {
   const [active, setActive] = useState("");
   const bar = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const spy = new IntersectionObserver(
@@ -40,10 +41,18 @@ export default function Nav() {
     };
   }, []);
 
+  useEffect(() => {
+    const el = navRef.current?.querySelector<HTMLElement>("a.on");
+    const box = navRef.current;
+    if (el && box && box.scrollWidth > box.clientWidth) {
+      box.scrollTo({ left: el.offsetLeft - box.clientWidth / 2 + el.offsetWidth / 2, behavior: "smooth" });
+    }
+  }, [active]);
+
   return (
     <>
       <div id="bar" ref={bar} />
-      <nav aria-label="Main">
+      <nav aria-label="Main" ref={navRef}>
         <a className="logo" href="#top" aria-label="Home">
           ME
         </a>

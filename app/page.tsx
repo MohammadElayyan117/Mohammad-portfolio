@@ -218,6 +218,17 @@ export default function Home() {
                 the last step measures whether the answer was any good.
               </p>
             </div>
+            <ol className="pipe-m" aria-label="Pipeline steps">
+              {STEPS.map(([title, sub], i) => (
+                <li key={title}>
+                  <b>{String(i + 1).padStart(2, "0")}</b>
+                  <div>
+                    <strong>{title}</strong>
+                    <span>{sub}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
             <div className="pipe">
               <svg
                 viewBox="0 0 1000 200"
