@@ -359,7 +359,7 @@ export default function Home() {
                 </a>{" "}
                 ·{" "}
                 <a href={RESUME} target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>
-                  Resume (PDF)
+                  Resume
                 </a>
               </p>
             </div>
